@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome (Floating Horizon) — Sip</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mist-blue': '#EAF6FB',
+        'aqua': '#4FD1E8',
+        'deep-ocean': '#1E6FD9',
+        'warm-coral': '#FF8A6B',
+        'on-warm-coral': '#0B2545',
+        'deep-navy': '#0B2545',
+        'slate-text': '#5B7083',
+        'primary': '#1E6FD9',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D7E2FF',
+        'on-primary-container': '#001A40',
+        'secondary': '#006876',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D4F7FF',
+        'on-secondary-container': '#001F25',
+        'coral-container': '#FFEDE9',
+        'on-coral-container': '#3C0800',
+        'surface': '#FFFFFF',
+        'surface-mist': '#EAF6FB',
+        'surface-glass': '#F4FAFD',
+        'on-surface': '#0B2545',
+        'on-surface-muted': '#5B7083',
+        'outline': '#D7E2FF',
+        'outline-glass': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '24px',
+        'button-height': '56px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'liquid-fill': '500ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'liquid-fill': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'cubic-bezier(0.2, 0, 0, 1)',
+        'liquid-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Reddit+Mono:wght@500&amp;family=Rubik:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .glass-card { box-shadow: 0 12px 32px -8px rgba(30, 111, 217, 0.12); }
+    .shadow-google-pill { box-shadow: 0 12px 28px -8px rgba(11, 37, 69, 0.14), 0 2px 6px -1px rgba(30, 111, 217, 0.08); }
+    @keyframes horizonWave {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-16px); }
+    }
+    .animate-horizon { animation: horizonWave 7s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .animate-horizon { animation: none; } }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-mist-blue to-surface text-on-surface font-body antialiased">
+
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto overflow-hidden flex flex-col justify-between px-page-margin py-xl gap-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Full-bleed soft horizon wave rising in the lower half -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-80 overflow-hidden">
+      <svg viewBox="0 0 420 320" class="w-full h-full animate-horizon" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hzWave1" x1="210" y1="0" x2="210" y2="320" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#4FD1E8" stop-opacity="0.24"></stop>
+            <stop offset="100%" stop-color="#1E6FD9" stop-opacity="0.16"></stop>
+          </linearGradient>
+          <linearGradient id="hzWave2" x1="210" y1="40" x2="210" y2="320" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#4FD1E8" stop-opacity="0.18"></stop>
+            <stop offset="100%" stop-color="#EAF6FB" stop-opacity="0.08"></stop>
+          </linearGradient>
+        </defs>
+        <path d="M-20 84 C70 36 150 112 240 68 C320 30 380 86 440 58 L440 320 L-20 320 Z" fill="url(#hzWave2)"></path>
+        <path d="M-20 118 C80 148 160 72 250 108 C330 140 385 94 440 114 L440 320 L-20 320 Z" fill="url(#hzWave1)"></path>
+      </svg>
+    </div>
+
+    <!-- Top Floating Glass Droplet Emblem -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center gap-xl">
+      <div class="flex flex-col items-center gap-md">
+        <svg viewBox="0 0 140 160" class="w-32 h-36 overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minimal glass water droplet">
+          <defs>
+            <linearGradient id="hzDrop" x1="70" y1="54" x2="70" y2="146" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4FD1E8"></stop>
+              <stop offset="100%" stop-color="#1E6FD9"></stop>
+            </linearGradient>
+            <clipPath id="hzClip">
+              <path d="M70 12 C70 12 116 64 116 98 C116 125 95 146 70 146 C45 146 24 125 24 98 C24 64 70 12 70 12 Z"></path>
+            </clipPath>
+          </defs>
+          <path d="M70 12 C70 12 116 64 116 98 C116 125 95 146 70 146 C45 146 24 125 24 98 C24 64 70 12 70 12 Z" fill="#FFFFFF" fill-opacity="0.65"></path>
+          <g clip-path="url(#hzClip)">
+            <path d="M16 90 C44 102 68 80 96 92 C112 99 124 88 132 92 L132 156 L16 156 Z" fill="url(#hzDrop)"></path>
+            <path d="M18 91 C44 102 68 81 96 92 C112 98 122 89 130 92" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="2" stroke-linecap="round"></path>
+          </g>
+          <path d="M70 12 C70 12 116 64 116 98 C116 125 95 146 70 146 C45 146 24 125 24 98 C24 64 70 12 70 12 Z" stroke="#FFFFFF" stroke-width="2.5"></path>
+          <path d="M43 68 C35 84 34 102 39 118" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="3" stroke-linecap="round"></path>
+        </svg>
+
+        <div class="flex flex-col items-center text-center gap-xs">
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tracking-tight">
+            Sip
+          </h1>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface-muted">
+            Small sips. Big habit.
+          </p>
+        </div>
+      </div>
+
+      <!-- Suspended Water Fact Card bridging droplet & CTA -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-card bg-surface/60 backdrop-blur-xl border border-outline-glass glass-card p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Daily water fact</span>
+          <button type="button" onclick="cycleHorizonFact()" class="px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container inline-flex items-center gap-xs hover:brightness-95 transition-all duration-tap-feedback">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Shuffle</span>
+          </button>
+        </div>
+
+        <p id="horizon-fact" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+          Drinking a glass of water first thing in the morning wakes up your metabolism by up to 24%.
+        </p>
+
+        <div class="flex items-center gap-xs">
+          <span class="w-4 h-1.5 rounded-full bg-primary"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+        </div>
+      </article>
+    </main>
+
+    <!-- Bottom Google CTA -->
+    <footer class="relative z-10 w-full flex flex-col items-center gap-md">
+      <!-- COMPONENT: button-google -->
+      <button data-component-id="button-google" data-component-type="button" data-component-variant="elevated" type="button" class="w-full h-button-height px-lg rounded-full bg-surface border border-outline-glass text-on-surface shadow-google-pill inline-flex items-center justify-center gap-sm transition-transform duration-tap-feedback ease-tap-feedback hover:brightness-95 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+        </svg>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+          Continue with Google
+        </span>
+      </button>
+
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface text-center">
+        No password needed. Takes 5 seconds.
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var facts = [
+        "Drinking a glass of water first thing in the morning wakes up your metabolism by up to 24%.",
+        "Your brain is 75% water—even mild dehydration can dim focus and mood.",
+        "A 2% drop in hydration can noticeably reduce energy and short-term memory.",
+        "Water cushions your joints and carries oxygen to every cell in your body."
+      ];
+      var i = 0;
+      window.cycleHorizonFact = function () {
+        i = (i + 1) % facts.length;
+        var el = document.getElementById('horizon-fact');
+        if (el) el.textContent = facts[i];
+      };
+      setInterval(window.cycleHorizonFact, 5000);
+    })();
+  </script>
+
+
+
+</body></html>

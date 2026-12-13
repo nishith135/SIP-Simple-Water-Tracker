@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: sip
+    runtime: python
+    plan: free
+    autoDeployTrigger: "off"
+    healthCheckPath: /
+    buildCommand: >-
+      (cd frontend && npm ci --include=dev &&
+      VITE_GOOGLE_CLIENT_ID="$GOOGLE_CLIENT_ID" npm run build) &&
+      python -m pip install ./backend
+    startCommand: >-
+      SIP_FRONTEND_DIST="$PWD/frontend/dist"
+      python -m uvicorn app.main:app --host 0.0.0.0 --port "$PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.14.10"
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATABASE_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: VITE_PHONE_AUTH_ENABLED
+        value: "false"

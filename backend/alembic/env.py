@@ -5,7 +5,9 @@ from sqlalchemy import engine_from_config, pool
 from alembic import context
 from app.core.config import get_settings
 from app.core.database import Base
+from app.models.phone_auth import PhoneIdentity, PhoneRateLimit  # noqa: F401
 from app.models.user import User  # noqa: F401
+from app.models.water_log import WaterLog  # noqa: F401
 
 config = context.config
 

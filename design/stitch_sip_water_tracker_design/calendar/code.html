@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar — Sip</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mist-blue': '#EAF6FB',
+        'aqua': '#4FD1E8',
+        'deep-ocean': '#1E6FD9',
+        'warm-coral': '#FF8A6B',
+        'on-warm-coral': '#0B2545',
+        'deep-navy': '#0B2545',
+        'slate-text': '#5B7083',
+        'primary': '#1E6FD9',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D7E2FF',
+        'on-primary-container': '#001A40',
+        'secondary': '#006876',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D4F7FF',
+        'on-secondary-container': '#001F25',
+        'coral-container': '#FFEDE9',
+        'on-coral-container': '#3C0800',
+        'surface': '#FFFFFF',
+        'surface-mist': '#EAF6FB',
+        'surface-glass': '#F4FAFD',
+        'on-surface': '#0B2545',
+        'on-surface-muted': '#5B7083',
+        'outline': '#D7E2FF',
+        'outline-glass': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '24px',
+        'button-height': '56px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'liquid-fill': '500ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'liquid-fill': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'cubic-bezier(0.2, 0, 0, 1)',
+        'liquid-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Reddit+Mono:wght@500&amp;family=Rubik:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .glass-card { box-shadow: 0 12px 32px -8px rgba(30, 111, 217, 0.10); }
+    .shadow-glass { box-shadow: 0 8px 24px -6px rgba(30, 111, 217, 0.12); }
+    .nav-glass { box-shadow: 0 16px 36px -8px rgba(11, 37, 69, 0.12); }
+    .glow-active { box-shadow: 0 6px 16px -4px rgba(30, 111, 217, 0.40); }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-mist-blue to-surface text-on-surface font-body antialiased">
+
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto overflow-hidden flex flex-col justify-between px-page-margin pt-lg pb-lg gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Subtle blurred background blobs for depth -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-12 -left-14 w-64 h-64 rounded-full bg-aqua/25 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-64 -right-20 w-72 h-72 rounded-full bg-deep-ocean/10 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-20 left-8 w-56 h-56 rounded-full bg-aqua/15 blur-3xl"></div>
+
+    <!-- Header: Title + Month Selector -->
+    <header class="relative z-10 flex items-center justify-between gap-sm">
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface whitespace-nowrap">
+        Your Month
+      </h1>
+      <div class="flex items-center gap-xs bg-surface/65 backdrop-blur-md border border-outline-glass rounded-full px-sm py-xs shadow-glass">
+        <button type="button" aria-label="Previous month" class="w-7 h-7 rounded-full text-on-surface-muted hover:text-on-surface inline-flex items-center justify-center transition-colors duration-tap-feedback">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+        </button>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface px-xs whitespace-nowrap">
+          November 2026
+        </span>
+        <button type="button" aria-label="Next month" class="w-7 h-7 rounded-full text-on-surface-muted hover:text-on-surface inline-flex items-center justify-center transition-colors duration-tap-feedback">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content: Month Grid Card + Legend + Selected Day Detail Card -->
+    <main class="relative z-10 flex-1 flex flex-col justify-center gap-md">
+
+      <!-- Month Grid Frosted-Glass Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-card bg-surface/60 backdrop-blur-lg border border-outline-glass glass-card p-md flex flex-col gap-sm">
+        <!-- Mon to Sun Headers -->
+        <div class="grid grid-cols-7 gap-xs text-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Mon</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Tue</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Wed</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Thu</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Fri</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Sat</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Sun</span>
+        </div>
+
+        <!-- November 2026 Grid (Nov 1 is Sunday) -->
+        <div class="grid grid-cols-7 gap-xs place-items-center">
+          <!-- 6 empty slots before Sun Nov 1 -->
+          <span aria-hidden="true" class="w-9 h-9"></span>
+          <span aria-hidden="true" class="w-9 h-9"></span>
+          <span aria-hidden="true" class="w-9 h-9"></span>
+          <span aria-hidden="true" class="w-9 h-9"></span>
+          <span aria-hidden="true" class="w-9 h-9"></span>
+          <span aria-hidden="true" class="w-9 h-9"></span>
+
+          <!-- Day 1 (Sun): Goal reached -->
+          <button type="button" aria-label="November 1, goal reached" class="relative w-9 h-9 rounded-full bg-gradient-to-br from-secondary to-deep-ocean text-on-primary inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">1</span>
+          </button>
+
+          <!-- Day 2 (Mon): Medium aqua -->
+          <button type="button" aria-label="November 2, 75%" class="w-9 h-9 rounded-full bg-aqua/45 text-on-surface inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">2</span>
+          </button>
+
+          <!-- Day 3 (Tue): Goal reached -->
+          <button type="button" aria-label="November 3, goal reached" class="relative w-9 h-9 rounded-full bg-gradient-to-br from-secondary to-deep-ocean text-on-primary inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">3</span>
+          </button>
+
+          <!-- Day 4 (Wed): Light aqua -->
+          <button type="button" aria-label="November 4, 35%" class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">4</span>
+          </button>
+
+          <!-- Day 5 (Thu): Empty outline -->
+          <button type="button" aria-label="November 5, no water logged" class="w-9 h-9 rounded-full border border-outline bg-surface/40 text-on-surface-muted inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">5</span>
+          </button>
+
+          <!-- Day 6 (Fri): Medium aqua -->
+          <button type="button" aria-label="November 6, 80%" class="w-9 h-9 rounded-full bg-aqua/45 text-on-surface inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">6</span>
+          </button>
+
+          <!-- Day 7 (Sat): Goal reached -->
+          <button type="button" aria-label="November 7, goal reached" class="relative w-9 h-9 rounded-full bg-gradient-to-br from-secondary to-deep-ocean text-on-primary inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">7</span>
+          </button>
+
+          <!-- Day 8 (Sun): Goal reached -->
+          <button type="button" aria-label="November 8, goal reached" class="relative w-9 h-9 rounded-full bg-gradient-to-br from-secondary to-deep-ocean text-on-primary inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">8</span>
+          </button>
+
+          <!-- Day 9 (Mon): Light aqua -->
+          <button type="button" aria-label="November 9, 40%" class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">9</span>
+          </button>
+
+          <!-- Day 10 (Tue): Medium aqua -->
+          <button type="button" aria-label="November 10, 65%" class="w-9 h-9 rounded-full bg-aqua/45 text-on-surface inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">10</span>
+          </button>
+
+          <!-- Day 11 (Wed): Goal reached -->
+          <button type="button" aria-label="November 11, goal reached" class="relative w-9 h-9 rounded-full bg-gradient-to-br from-secondary to-deep-ocean text-on-primary inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">11</span>
+          </button>
+
+          <!-- Day 12 (Thu): Empty outline -->
+          <button type="button" aria-label="November 12, no water logged" class="w-9 h-9 rounded-full border border-outline bg-surface/40 text-on-surface-muted inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">12</span>
+          </button>
+
+          <!-- Day 13 (Fri): Light aqua -->
+          <button type="button" aria-label="November 13, 45%" class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">13</span>
+          </button>
+
+          <!-- Day 14 (Sat): Selected day (92%, medium aqua + primary selection ring) -->
+          <button type="button" aria-label="November 14, 92%, selected" aria-pressed="true" class="w-9 h-9 rounded-full bg-aqua/45 text-on-surface ring-2 ring-primary ring-offset-2 ring-offset-surface inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">14</span>
+          </button>
+
+          <!-- Day 15 (Sun): Goal reached -->
+          <button type="button" aria-label="November 15, goal reached" class="relative w-9 h-9 rounded-full bg-gradient-to-br from-secondary to-deep-ocean text-on-primary inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">15</span>
+          </button>
+
+          <!-- Day 16 (Mon): Medium aqua -->
+          <button type="button" aria-label="November 16, 70%" class="w-9 h-9 rounded-full bg-aqua/45 text-on-surface inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">16</span>
+          </button>
+
+          <!-- Day 17 (Tue): Goal reached -->
+          <button type="button" aria-label="November 17, goal reached" class="relative w-9 h-9 rounded-full bg-gradient-to-br from-secondary to-deep-ocean text-on-primary inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">17</span>
+          </button>
+
+          <!-- Day 18 (Wed): Medium aqua -->
+          <button type="button" aria-label="November 18, 85%" class="w-9 h-9 rounded-full bg-aqua/45 text-on-surface inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">18</span>
+          </button>
+
+          <!-- Day 19 (Thu): Light aqua -->
+          <button type="button" aria-label="November 19, 30%" class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">19</span>
+          </button>
+
+          <!-- Day 20 (Fri): Goal reached -->
+          <button type="button" aria-label="November 20, goal reached" class="relative w-9 h-9 rounded-full bg-gradient-to-br from-secondary to-deep-ocean text-on-primary inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">20</span>
+          </button>
+
+          <!-- Day 21 (Sat): Empty outline -->
+          <button type="button" aria-label="November 21, no water logged" class="w-9 h-9 rounded-full border border-outline bg-surface/40 text-on-surface-muted inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">21</span>
+          </button>
+
+          <!-- Day 22 (Sun): Medium aqua -->
+          <button type="button" aria-label="November 22, 60%" class="w-9 h-9 rounded-full bg-aqua/45 text-on-surface inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">22</span>
+          </button>
+
+          <!-- Day 23 (Mon): Goal reached -->
+          <button type="button" aria-label="November 23, goal reached" class="relative w-9 h-9 rounded-full bg-gradient-to-br from-secondary to-deep-ocean text-on-primary inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">23</span>
+          </button>
+
+          <!-- Day 24 (Tue): Today (thin coral ring) -->
+          <button type="button" aria-label="November 24, today, 60%" class="w-9 h-9 rounded-full bg-aqua/45 text-on-surface ring-2 ring-warm-coral ring-offset-2 ring-offset-surface inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">24</span>
+          </button>
+
+          <!-- Future Days 25-30 (softly dashed/faded border, full readable slate text) -->
+          <span aria-label="November 25, future" class="w-9 h-9 rounded-full border border-dashed border-outline bg-surface/20 text-on-surface-muted inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">25</span>
+          </span>
+          <span aria-label="November 26, future" class="w-9 h-9 rounded-full border border-dashed border-outline bg-surface/20 text-on-surface-muted inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">26</span>
+          </span>
+          <span aria-label="November 27, future" class="w-9 h-9 rounded-full border border-dashed border-outline bg-surface/20 text-on-surface-muted inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">27</span>
+          </span>
+          <span aria-label="November 28, future" class="w-9 h-9 rounded-full border border-dashed border-outline bg-surface/20 text-on-surface-muted inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">28</span>
+          </span>
+          <span aria-label="November 29, future" class="w-9 h-9 rounded-full border border-dashed border-outline bg-surface/20 text-on-surface-muted inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">29</span>
+          </span>
+          <span aria-label="November 30, future" class="w-9 h-9 rounded-full border border-dashed border-outline bg-surface/20 text-on-surface-muted inline-flex items-center justify-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">30</span>
+          </span>
+        </div>
+      </article>
+
+      <!-- Tiny Legend Row -->
+      <div aria-label="Hydration level legend" class="flex items-center justify-between bg-surface/65 backdrop-blur-md border border-outline-glass rounded-full px-md py-xs shadow-glass">
+        <div class="flex items-center gap-xs">
+          <span aria-hidden="true" class="w-3.5 h-3.5 rounded-full border border-outline bg-surface/40"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">0%</span>
+        </div>
+        <div class="flex items-center gap-xs">
+          <span aria-hidden="true" class="w-3.5 h-3.5 rounded-full bg-secondary-container"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">&lt;50%</span>
+        </div>
+        <div class="flex items-center gap-xs">
+          <span aria-hidden="true" class="w-3.5 h-3.5 rounded-full bg-aqua/45"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">50–99%</span>
+        </div>
+        <div class="flex items-center gap-xs">
+          <span aria-hidden="true" class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-secondary to-deep-ocean"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Goal</span>
+        </div>
+      </div>
+
+      <!-- Selected Day Detail Card (Nov 14) -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-card bg-surface/60 backdrop-blur-lg border border-outline-glass glass-card p-md flex flex-col gap-sm">
+        <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">
+          Nov 14: 2,300 ml of 2,500 ml (92%)
+        </h2>
+
+        <ul id="day-entries" class="flex flex-col gap-xs">
+          <li class="flex items-center justify-between py-xs border-b border-outline/40">
+            <div class="flex items-center gap-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">8:15 AM</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">250 ml</span>
+            </div>
+            <button type="button" aria-label="Delete 8:15 AM 250 ml entry" onclick="this.closest(&#39;li&#39;).remove()" class="w-8 h-8 rounded-full text-on-surface-muted hover:text-error inline-flex items-center justify-center transition-colors duration-tap-feedback">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"></path>
+              </svg>
+            </button>
+          </li>
+
+          <li class="flex items-center justify-between py-xs border-b border-outline/40">
+            <div class="flex items-center gap-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">11:30 AM</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">500 ml</span>
+            </div>
+            <button type="button" aria-label="Delete 11:30 AM 500 ml entry" onclick="this.closest(&#39;li&#39;).remove()" class="w-8 h-8 rounded-full text-on-surface-muted hover:text-error inline-flex items-center justify-center transition-colors duration-tap-feedback">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"></path>
+              </svg>
+            </button>
+          </li>
+
+          <li class="flex items-center justify-between py-xs">
+            <div class="flex items-center gap-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-muted tabular-nums">2:00 PM</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">250 ml</span>
+            </div>
+            <button type="button" aria-label="Delete 2:00 PM 250 ml entry" onclick="this.closest(&#39;li&#39;).remove()" class="w-8 h-8 rounded-full text-on-surface-muted hover:text-error inline-flex items-center justify-center transition-colors duration-tap-feedback">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"></path>
+              </svg>
+            </button>
+          </li>
+        </ul>
+      </article>
+
+    </main>
+
+    <!-- Floating Glass Pill Bottom Navigation (Calendar active) -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav aria-label="Primary navigation" class="relative z-20 w-full">
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+        <div role="tablist" aria-label="Primary navigation" class="rounded-full bg-surface/75 backdrop-blur-xl border border-outline-glass nav-glass px-md py-sm flex items-center justify-around">
+          <button role="tab" id="tab-home" aria-selected="false" aria-label="Home" tabindex="-1" class="w-12 h-12 rounded-full text-on-surface-muted hover:text-on-surface inline-flex items-center justify-center transition-colors duration-tap-feedback">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+          </button>
+
+          <button role="tab" id="tab-calendar" aria-selected="true" aria-label="Calendar" tabindex="0" class="w-12 h-12 rounded-full bg-gradient-to-br from-aqua to-deep-ocean text-on-primary glow-active inline-flex items-center justify-center transition-transform duration-tap-feedback active:scale-95">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="4"></rect>
+              <path d="M16 2v4M8 2v4M3 10h18"></path>
+            </svg>
+          </button>
+
+          <button role="tab" id="tab-settings" aria-selected="false" aria-label="Settings" tabindex="-1" class="w-12 h-12 rounded-full text-on-surface-muted hover:text-on-surface inline-flex items-center justify-center transition-colors duration-tap-feedback">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+
+
+</body></html>

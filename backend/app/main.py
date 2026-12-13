@@ -1,13 +1,26 @@
-from fastapi import FastAPI, HTTPException, Request, status
+import os
+
+from fastapi import APIRouter, FastAPI, HTTPException, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.routes.auth import router as auth_router
 from app.routes.me import router as me_router
+from app.routes.phone_auth import router as phone_auth_router
+from app.routes.water import router as water_router
 
 app = FastAPI(title="Sip API")
-app.include_router(auth_router)
-app.include_router(me_router)
+api_router = APIRouter()
+api_router.include_router(auth_router)
+api_router.include_router(me_router)
+api_router.include_router(phone_auth_router)
+api_router.include_router(water_router)
+app.include_router(api_router)
+
+if frontend_dist := os.getenv("SIP_FRONTEND_DIST"):
+    app.include_router(api_router, prefix="/api", include_in_schema=False)
+    app.mount("/", StaticFiles(directory=frontend_dist, html=True), name="frontend")
 
 
 @app.exception_handler(HTTPException)
