@@ -48,8 +48,12 @@ export function useAuth() {
 
     try {
       const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      const accessToken = await exchangeGoogleCredential(credential, timezone);
-      await startSession(accessToken);
+      const { accessToken, profile } = await exchangeGoogleCredential(
+        credential,
+        timezone,
+      );
+      sessionStorage.setItem(storageKey, accessToken);
+      setState({ view: "profile", profile, accessToken });
     } catch (error) {
       let message = "Sign-in is unavailable right now. Try again.";
       if (error instanceof AuthApiError && error.status === 401) {

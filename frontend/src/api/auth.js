@@ -41,9 +41,14 @@ function readSession(session) {
 }
 
 export async function exchangeGoogleCredential(credential, timezone) {
-  return readSession(
-    await post("/auth/google", { id_token: credential, timezone }),
-  );
+  const session = await post("/auth/google", {
+    id_token: credential,
+    timezone,
+  });
+  return {
+    accessToken: readSession(session),
+    profile: readProfile(session.user),
+  };
 }
 
 export async function startPhoneVerification(phone, accessToken) {
@@ -71,9 +76,14 @@ export async function completePhoneVerification(
 }
 
 export async function getProfile(accessToken) {
-  const profile = await request("/me", {
-    headers: { Authorization: `Bearer ${accessToken}` },
-  });
+  return readProfile(
+    await request("/me", {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    }),
+  );
+}
+
+function readProfile(profile) {
   const textFields = ["name", "timezone", "reminder_start", "reminder_end"];
   if (
     !profile ||
