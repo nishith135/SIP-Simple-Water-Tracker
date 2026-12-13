@@ -1,10 +1,13 @@
 import os
+from collections.abc import Awaitable, Callable
+from time import perf_counter
 
 from fastapi import APIRouter, FastAPI, HTTPException, Request, status
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
+from app.core.timing import DatabaseTiming, database_timing
 from app.routes.auth import router as auth_router
 from app.routes.me import router as me_router
 from app.routes.phone_auth import router as phone_auth_router
@@ -17,6 +20,27 @@ api_router.include_router(me_router)
 api_router.include_router(phone_auth_router)
 api_router.include_router(water_router)
 app.include_router(api_router)
+
+
+@app.middleware("http")
+async def server_timing(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    timing = DatabaseTiming()
+    token = database_timing.set(timing)
+    begin = perf_counter()
+    try:
+        response = await call_next(request)
+        elapsed = (perf_counter() - begin) * 1000
+        response.headers.append(
+            "Server-Timing",
+            f"app;dur={elapsed:.1f}, db;dur={timing.seconds * 1000:.1f};"
+            f'desc="{timing.statements} statements"',
+        )
+        return response
+    finally:
+        database_timing.reset(token)
+
 
 if frontend_dist := os.getenv("SIP_FRONTEND_DIST"):
     app.include_router(api_router, prefix="/api", include_in_schema=False)

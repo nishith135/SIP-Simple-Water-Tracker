@@ -8,6 +8,7 @@ from sqlalchemy.pool import StaticPool
 
 from app.core.config import Settings
 from app.core.database import Base, get_db
+from app.core.timing import track_database
 from app.main import app
 from app.repositories.user_repository import UserRepository
 
@@ -34,6 +35,7 @@ def db_session() -> Iterator[Session]:
         poolclass=StaticPool,
     )
     Base.metadata.create_all(bind=engine)
+    track_database(engine)
     session_local = sessionmaker(bind=engine, autocommit=False, autoflush=False)
     session = session_local()
     try:

@@ -5,6 +5,7 @@ from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from app.core.config import get_settings
+from app.core.timing import track_database
 
 
 class Base(DeclarativeBase):
@@ -14,7 +15,7 @@ class Base(DeclarativeBase):
 @lru_cache(maxsize=4)
 def get_engine(database_url: str) -> Engine:
     """Create and cache a SQLAlchemy engine for the given database URL."""
-    return create_engine(database_url, pool_pre_ping=True)
+    return track_database(create_engine(database_url, pool_pre_ping=True))
 
 
 def get_session_factory(database_url: str) -> sessionmaker[Session]:

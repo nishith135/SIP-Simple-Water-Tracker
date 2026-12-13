@@ -124,3 +124,24 @@ button:disabled {
   background: #d4f7ff;
   outline: 2px solid #1e6fd9;
 }
+.sip-fact-card {
+  touch-action: pan-y pinch-zoom;
+}
+
+.sip-water-fact {
+  block-size: 6rem;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+.sip-fact-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 999px;
+  background: #d7e2ff;
+}
+
+.sip-fact-dot[data-active="true"] {
+  inline-size: 16px;
+  background: #1e6fd9;
+}
