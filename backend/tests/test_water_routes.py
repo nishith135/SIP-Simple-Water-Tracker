@@ -47,6 +47,8 @@ def test_save_reads_water_logs_only_for_the_summary(
     assert result.status_code == 200
     assert result.json()["total_ml"] == 150
     assert len(reads) == 1
+    assert "app;dur=" in result.headers["Server-Timing"]
+    assert 'desc="3 statements"' in result.headers["Server-Timing"]
 
 
 def test_water_log_totals_retries_and_account_isolation(
