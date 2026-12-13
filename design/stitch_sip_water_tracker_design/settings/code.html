@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Sip</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mist-blue': '#EAF6FB',
+        'aqua': '#4FD1E8',
+        'deep-ocean': '#1E6FD9',
+        'warm-coral': '#FF8A6B',
+        'on-warm-coral': '#0B2545',
+        'deep-navy': '#0B2545',
+        'slate-text': '#5B7083',
+        'primary': '#1E6FD9',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D7E2FF',
+        'on-primary-container': '#001A40',
+        'secondary': '#006876',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D4F7FF',
+        'on-secondary-container': '#001F25',
+        'coral-container': '#FFEDE9',
+        'on-coral-container': '#3C0800',
+        'surface': '#FFFFFF',
+        'surface-mist': '#EAF6FB',
+        'surface-glass': '#F4FAFD',
+        'on-surface': '#0B2545',
+        'on-surface-muted': '#5B7083',
+        'outline': '#D7E2FF',
+        'outline-glass': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '24px',
+        'button-height': '56px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'liquid-fill': '500ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'liquid-fill': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'cubic-bezier(0.2, 0, 0, 1)',
+        'liquid-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Reddit+Mono:wght@500&amp;family=Rubik:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .glass-card { box-shadow: 0 12px 32px -8px rgba(30, 111, 217, 0.10); }
+    .shadow-glass { box-shadow: 0 8px 24px -6px rgba(30, 111, 217, 0.12); }
+    .nav-glass { box-shadow: 0 16px 36px -8px rgba(11, 37, 69, 0.12); }
+    .glow-active { box-shadow: 0 6px 16px -4px rgba(30, 111, 217, 0.40); }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-mist-blue to-surface text-on-surface font-body antialiased">
+
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto overflow-hidden flex flex-col justify-between px-page-margin pt-lg pb-lg gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Subtle blurred background blobs for depth -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-12 -right-14 w-64 h-64 rounded-full bg-aqua/25 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-64 -left-20 w-72 h-72 rounded-full bg-deep-ocean/10 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-20 right-6 w-56 h-56 rounded-full bg-aqua/15 blur-3xl"></div>
+
+    <!-- Header: Title -->
+    <header class="relative z-10">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+        Settings
+      </h1>
+    </header>
+
+    <!-- Main Content: Daily Goal, Reminders, App -->
+    <main class="relative z-10 flex-1 flex flex-col justify-center gap-md">
+
+      <!-- Card 1: Daily Goal -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-card bg-surface/60 backdrop-blur-lg border border-outline-glass glass-card p-lg flex flex-col gap-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+          Daily goal
+        </h2>
+
+        <div class="flex items-center justify-between gap-md">
+          <!-- Minus 100 ml -->
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Decrease daily goal by 100 ml" onclick="stepGoal(-100)" class="w-12 h-12 rounded-full bg-surface/80 border border-outline-glass text-on-surface shadow-glass inline-flex items-center justify-center transition-transform duration-tap-feedback ease-tap-feedback hover:bg-surface active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+            </svg>
+          </button>
+
+          <span id="goal-value" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tabular-nums">
+            2,500 ml
+          </span>
+
+          <!-- Plus 100 ml -->
+          <!-- COMPONENT: button-icon-primary -->
+          <button data-component-id="button-icon-primary" data-component-type="button" data-component-variant="primary" type="button" aria-label="Increase daily goal by 100 ml" onclick="stepGoal(100)" class="w-12 h-12 rounded-full bg-gradient-to-br from-secondary to-deep-ocean text-on-primary shadow-glass inline-flex items-center justify-center transition-transform duration-tap-feedback ease-tap-feedback hover:brightness-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 2: Reminders -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-card bg-surface/60 backdrop-blur-lg border border-outline-glass glass-card p-lg flex flex-col gap-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+          Reminders
+        </h2>
+
+        <div class="flex flex-col divide-y divide-outline/40">
+          <!-- Toggle row -->
+          <div class="flex items-center justify-between py-sm gap-md">
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">
+              Remind me to drink water
+            </span>
+            <button id="reminder-toggle" type="button" role="switch" aria-checked="true" aria-label="Remind me to drink water" onclick="toggleReminders(this)" class="w-12 h-7 rounded-full bg-gradient-to-r from-aqua to-deep-ocean p-xs flex items-center justify-end transition-colors duration-tap-feedback shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="w-5 h-5 rounded-full bg-surface shadow-sm"></span>
+            </button>
+          </div>
+
+          <!-- Start time -->
+          <button type="button" class="w-full flex items-center justify-between py-sm gap-md text-left hover:opacity-80 transition-opacity duration-tap-feedback">
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Start time</span>
+            <span class="flex items-center gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">8:00 AM</span>
+              <svg class="w-4 h-4 text-on-surface-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </span>
+          </button>
+
+          <!-- End time -->
+          <button type="button" class="w-full flex items-center justify-between py-sm gap-md text-left hover:opacity-80 transition-opacity duration-tap-feedback">
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">End time</span>
+            <span class="flex items-center gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">10:00 PM</span>
+              <svg class="w-4 h-4 text-on-surface-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </span>
+          </button>
+
+          <!-- Remind me every -->
+          <button type="button" class="w-full flex items-center justify-between py-sm gap-md text-left hover:opacity-80 transition-opacity duration-tap-feedback">
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Remind me every</span>
+            <span class="flex items-center gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">2 hours</span>
+              <svg class="w-4 h-4 text-on-surface-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 3: App -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-card bg-surface/60 backdrop-blur-lg border border-outline-glass glass-card p-lg flex flex-col gap-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+          App
+        </h2>
+
+        <div class="flex flex-col divide-y divide-outline/40">
+          <!-- Install Sip on your home screen -->
+          <button type="button" class="w-full flex items-center justify-between py-sm gap-md text-left hover:opacity-80 transition-opacity duration-tap-feedback">
+            <span class="flex items-center gap-sm">
+              <svg class="w-5 h-5 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+                <path d="M12 18h.01"></path>
+              </svg>
+              <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Install Sip on your home screen</span>
+            </span>
+            <svg class="w-4 h-4 text-on-surface-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </button>
+
+          <!-- Sign out -->
+          <button type="button" class="w-full flex items-center justify-between py-sm gap-md text-left hover:opacity-80 transition-opacity duration-tap-feedback">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-error">Sign out</span>
+          </button>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Floating Glass Pill Bottom Navigation (Settings active) -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav aria-label="Primary navigation" class="relative z-20 w-full">
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+        <div role="tablist" aria-label="Primary navigation" class="rounded-full bg-surface/75 backdrop-blur-xl border border-outline-glass nav-glass px-md py-sm flex items-center justify-around">
+          <button role="tab" id="tab-home" aria-selected="false" aria-label="Home" tabindex="-1" class="w-12 h-12 rounded-full text-on-surface-muted hover:text-on-surface inline-flex items-center justify-center transition-colors duration-tap-feedback">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+          </button>
+
+          <button role="tab" id="tab-calendar" aria-selected="false" aria-label="Calendar" tabindex="-1" class="w-12 h-12 rounded-full text-on-surface-muted hover:text-on-surface inline-flex items-center justify-center transition-colors duration-tap-feedback">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="4"></rect>
+              <path d="M16 2v4M8 2v4M3 10h18"></path>
+            </svg>
+          </button>
+
+          <button role="tab" id="tab-settings" aria-selected="true" aria-label="Settings" tabindex="0" class="w-12 h-12 rounded-full bg-gradient-to-br from-aqua to-deep-ocean text-on-primary glow-active inline-flex items-center justify-center transition-transform duration-tap-feedback active:scale-95">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var goal = 2500;
+      window.stepGoal = function (delta) {
+        goal = Math.min(5000, Math.max(1000, goal + delta));
+        var el = document.getElementById('goal-value');
+        if (el) el.textContent = goal.toLocaleString('en-US') + ' ml';
+      };
+
+      window.toggleReminders = function (btn) {
+        var isOn = btn.getAttribute('aria-checked') === 'true';
+        btn.setAttribute('aria-checked', String(!isOn));
+        if (isOn) {
+          btn.classList.remove('bg-gradient-to-r', 'from-aqua', 'to-deep-ocean', 'justify-end');
+          btn.classList.add('bg-outline', 'justify-start');
+        } else {
+          btn.classList.remove('bg-outline', 'justify-start');
+          btn.classList.add('bg-gradient-to-r', 'from-aqua', 'to-deep-ocean', 'justify-end');
+        }
+      };
+    })();
+  </script>
+
+
+
+</body></html>

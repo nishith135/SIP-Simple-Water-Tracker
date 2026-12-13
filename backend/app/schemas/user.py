@@ -1,6 +1,11 @@
 from datetime import datetime, time
+from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class DailyGoalUpdate(BaseModel):
+    daily_goal_ml: Annotated[int, Field(strict=True, ge=1000, le=5000)]
 
 
 class UserResponse(BaseModel):
@@ -10,7 +15,7 @@ class UserResponse(BaseModel):
 
     id: int
     name: str
-    email: str
+    email: str | None
     daily_goal_ml: int
     timezone: str
     reminder_enabled: bool

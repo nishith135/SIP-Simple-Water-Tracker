@@ -13,6 +13,9 @@ class Settings(BaseModel):
     database_url: str
     google_client_id: str
     jwt_secret: str
+    twilio_verify_service_sid: str = ""
+    twilio_api_key_sid: str = ""
+    twilio_api_key_secret: str = ""
 
 
 def get_settings() -> Settings:
@@ -38,4 +41,7 @@ def get_settings() -> Settings:
         database_url=database_url,
         google_client_id=google_client_id,
         jwt_secret=jwt_secret,
+        twilio_verify_service_sid=os.getenv("TWILIO_VERIFY_SERVICE_SID", ""),
+        twilio_api_key_sid=os.getenv("TWILIO_API_KEY_SID", ""),
+        twilio_api_key_secret=os.getenv("TWILIO_API_KEY_SECRET", ""),
     )

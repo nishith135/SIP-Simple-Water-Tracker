@@ -25,6 +25,15 @@ class UserRepository:
         stmt = select(User).where(User.id == user_id)
         return self._db.scalar(stmt)
 
+    def update_daily_goal(self, user_id: int, amount: int) -> User | None:
+        user = self.get_by_id(user_id)
+        if user is None:
+            return None
+        user.daily_goal_ml = amount
+        self._db.commit()
+        self._db.refresh(user)
+        return user
+
     def create(self, *, name: str, email: str, timezone: str) -> User:
         """Create and persist a new user with default hydration and reminder settings."""
         user = User(

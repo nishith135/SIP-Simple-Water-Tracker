@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home (Goal Reached) — Sip</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'mist-blue': '#EAF6FB',
+        'aqua': '#4FD1E8',
+        'deep-ocean': '#1E6FD9',
+        'warm-coral': '#FF8A6B',
+        'on-warm-coral': '#0B2545',
+        'deep-navy': '#0B2545',
+        'slate-text': '#5B7083',
+        'primary': '#1E6FD9',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D7E2FF',
+        'on-primary-container': '#001A40',
+        'secondary': '#006876',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D4F7FF',
+        'on-secondary-container': '#001F25',
+        'coral-container': '#FFEDE9',
+        'on-coral-container': '#3C0800',
+        'surface': '#FFFFFF',
+        'surface-mist': '#EAF6FB',
+        'surface-glass': '#F4FAFD',
+        'on-surface': '#0B2545',
+        'on-surface-muted': '#5B7083',
+        'outline': '#D7E2FF',
+        'outline-glass': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '24px',
+        'button-height': '56px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap-feedback': '120ms',
+        'liquid-fill': '500ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'tap-feedback': '0ms',
+        'liquid-fill': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap-feedback': 'cubic-bezier(0.2, 0, 0, 1)',
+        'liquid-fill': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Reddit+Mono:wght@500&amp;family=Rubik:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .deep-glass { box-shadow: 0 16px 40px -10px rgba(255, 138, 107, 0.18), inset 0 1.5px 1px rgba(255, 255, 255, 0.95); }
+    .deep-pill { box-shadow: 0 10px 26px -6px rgba(30, 111, 217, 0.12), inset 0 1.5px 1px rgba(255, 255, 255, 0.95); }
+    .nav-deep-glass { box-shadow: 0 20px 44px -10px rgba(11, 37, 69, 0.18), inset 0 1.5px 1px rgba(255, 255, 255, 0.95); }
+    .glow-active { box-shadow: 0 6px 18px -4px rgba(30, 111, 217, 0.45); }
+    .vessel-celebrate { box-shadow: 0 0 52px 8px rgba(79, 209, 232, 0.28), 0 28px 56px -14px rgba(30, 111, 217, 0.24), inset 0 3px 16px rgba(255, 255, 255, 0.95); }
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.06); }
+    }
+    .animate-sparkle { animation: floatSparkle 4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .animate-sparkle { animation: none; } }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-mist-blue to-surface text-on-surface font-body antialiased">
+
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto overflow-hidden flex flex-col justify-between px-page-margin pt-lg pb-lg gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Layered, overlapping blurred background shapes with a warm coral celebration glow -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-16 -right-12 w-80 h-80 rounded-full bg-aqua/40 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-24 -left-24 w-80 h-80 rounded-full bg-deep-ocean/20 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-44 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-warm-coral/15 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-32 -right-16 w-72 h-72 rounded-full bg-deep-ocean/15 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-12 -left-10 w-56 h-56 rounded-full bg-warm-coral/20 blur-3xl"></div>
+
+    <!-- Header: Greeting + Date + 6 Day Streak Pill + Avatar -->
+    <header class="relative z-10 flex items-center justify-between gap-sm">
+      <div class="flex flex-col gap-xs min-w-0">
+        <h1 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface whitespace-nowrap">
+          Good afternoon, Nishith
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface/75">
+          Tuesday, Dec 1
+        </p>
+      </div>
+      <div class="flex items-center gap-xs shrink-0">
+        <div aria-label="6 day hydration streak" class="rounded-full bg-surface/55 backdrop-blur-2xl border border-outline-glass deep-pill px-sm py-xs inline-flex items-center gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface whitespace-nowrap">6 day streak</span>
+        </div>
+        <div aria-label="Nishith profile avatar" class="w-10 h-10 rounded-full bg-surface/50 backdrop-blur-2xl border border-outline-glass deep-pill flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">N</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Focused Content -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center gap-lg">
+
+      <!-- HERO: Completely Full Overflowing Glass Vessel + Rising Bubbles & Droplets -->
+      <section aria-label="Daily hydration goal reached" class="relative flex items-center justify-center">
+        <!-- Outer Celebration Burst: Bubbles and Droplets -->
+        <svg viewBox="0 0 340 340" class="pointer-events-none absolute -inset-6 w-[336px] h-[336px] overflow-visible animate-sparkle" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="transform-box: fill-box; transform-origin: center;">
+          <!-- Overflowing liquid crown peeking above the top rim -->
+          <path d="M114 34 C132 18 152 24 170 16 C188 24 208 18 226 34 C208 42 132 42 114 34 Z" fill="#4FD1E8" fill-opacity="0.72"></path>
+          <path d="M124 30 C142 20 156 26 170 19 C184 26 198 20 216 30" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round"></path>
+
+          <!-- Rising droplets -->
+          <path d="M84 52 C84 52 91 61 91 66 C91 70 88 73 84 73 C80 73 77 70 77 66 C77 61 84 52 84 52 Z" fill="#4FD1E8" fill-opacity="0.75"></path>
+          <path d="M260 60 C260 60 266 68 266 72 C266 75 263 78 260 78 C257 78 254 75 254 72 C254 68 260 60 260 60 Z" fill="#1E6FD9" fill-opacity="0.55"></path>
+
+          <!-- Rising bubbles -->
+          <circle cx="52" cy="108" r="8" fill="#FFFFFF" fill-opacity="0.75" stroke="#4FD1E8" stroke-width="1.5"></circle>
+          <circle cx="290" cy="116" r="10" fill="#FFFFFF" fill-opacity="0.70" stroke="#4FD1E8" stroke-width="1.5"></circle>
+          <circle cx="130" cy="10" r="5" fill="#4FD1E8" fill-opacity="0.55"></circle>
+          <circle cx="212" cy="14" r="6" fill="#FFFFFF" fill-opacity="0.85" stroke="#4FD1E8" stroke-width="1"></circle>
+          <circle cx="42" cy="210" r="5" fill="#4FD1E8" fill-opacity="0.45"></circle>
+          <circle cx="298" cy="224" r="6" fill="#FFFFFF" fill-opacity="0.75" stroke="#4FD1E8" stroke-width="1"></circle>
+
+        </svg>
+
+        <!-- Full 288px Double-Rim Glass Vessel -->
+        <div class="relative w-72 h-72 rounded-full bg-surface/40 backdrop-blur-2xl border-2 border-outline-glass vessel-celebrate overflow-hidden flex items-center justify-center p-xs">
+          <div class="relative w-full h-full rounded-full border border-outline-glass/80 overflow-hidden flex items-center justify-center">
+
+            <!-- Completely Full Liquid SVG Layer -->
+            <svg viewBox="0 0 288 288" class="absolute inset-0 w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="fullLiquidGrad" x1="144" y1="0" x2="144" y2="288" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#4FD1E8"></stop>
+                  <stop offset="50%" stop-color="#2FA5E2"></stop>
+                  <stop offset="100%" stop-color="#1E6FD9"></stop>
+                </linearGradient>
+                <clipPath id="fullClip">
+                  <circle cx="144" cy="144" r="142"></circle>
+                </clipPath>
+              </defs>
+
+              <g clip-path="url(#fullClip)">
+                <rect x="0" y="0" width="288" height="288" fill="url(#fullLiquidGrad)"></rect>
+                <!-- Luminous top meniscus -->
+                <path d="M20 22 C80 6 140 24 200 10 C236 2 264 14 276 24" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="3" stroke-linecap="round"></path>
+                <!-- Inner effervescent bubbles -->
+                <circle cx="76" cy="214" r="7" fill="#FFFFFF" fill-opacity="0.38"></circle>
+                <circle cx="104" cy="248" r="4.5" fill="#FFFFFF" fill-opacity="0.48"></circle>
+                <circle cx="204" cy="218" r="8" fill="#FFFFFF" fill-opacity="0.34"></circle>
+                <circle cx="178" cy="254" r="5" fill="#FFFFFF" fill-opacity="0.42"></circle>
+                <circle cx="222" cy="84" r="4.5" fill="#FFFFFF" fill-opacity="0.52"></circle>
+                <circle cx="66" cy="96" r="4" fill="#FFFFFF" fill-opacity="0.50"></circle>
+                <circle cx="148" cy="48" r="3.5" fill="#FFFFFF" fill-opacity="0.60"></circle>
+              </g>
+
+              <path d="M52 68 C32 96 24 128 28 164" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="4" stroke-linecap="round"></path>
+              <path d="M68 48 C63 53 59 58 56 62" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="4" stroke-linecap="round"></path>
+            </svg>
+
+            <!-- High-Blur Frosted Center Lens -->
+            <div class="relative z-10 px-lg py-md rounded-card bg-surface/90 backdrop-blur-2xl border border-outline-glass deep-pill flex flex-col items-center text-center gap-xs">
+              <span data-design-text-token="display-md" class="font-display text-display-md text-on-surface tabular-nums">
+                2,500 ml
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">
+                Goal reached!
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Celebration Card with Soft Coral Gradient Border -->
+      <div class="w-full rounded-card p-0.5 bg-gradient-to-r from-warm-coral via-aqua to-warm-coral deep-glass">
+        <article data-component-id="card-celebration" data-component-type="card" data-component-variant="elevated" class="w-full rounded-card bg-surface/90 backdrop-blur-2xl px-lg py-md flex items-center justify-center text-center">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface text-pretty">
+            You did it! Goal complete. Your body says thanks. 🎉
+          </p>
+        </article>
+      </div>
+
+      <!-- Quieter Quick-add Row + Quiet Undo Link -->
+      <section aria-label="Quick add water" class="w-full flex flex-col items-center gap-md">
+        <div class="w-full flex items-center gap-xs">
+          <!-- 150 ml Glass -->
+          <button data-component-id="button-glass-quiet" data-component-type="button" data-component-variant="secondary" type="button" class="flex-1 h-12 px-xs rounded-full bg-surface/50 backdrop-blur-xl border border-outline-glass text-on-surface-muted deep-pill inline-flex items-center justify-center gap-xs transition-transform duration-tap-feedback ease-tap-feedback hover:bg-surface/75 active:scale-95">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 4h12l-1.5 15a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8L6 4z"></path>
+            </svg>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums whitespace-nowrap">150 ml</span>
+          </button>
+
+          <!-- 250 ml Bottle -->
+          <button data-component-id="button-glass-quiet" data-component-type="button" data-component-variant="secondary" type="button" class="flex-1 h-12 px-xs rounded-full bg-surface/50 backdrop-blur-xl border border-outline-glass text-on-surface-muted deep-pill inline-flex items-center justify-center gap-xs transition-transform duration-tap-feedback ease-tap-feedback active:scale-95">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 3h6v3l2 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3V3z"></path>
+            </svg>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums whitespace-nowrap">250 ml</span>
+          </button>
+
+          <!-- 500 ml Large Bottle -->
+          <button data-component-id="button-glass-quiet" data-component-type="button" data-component-variant="secondary" type="button" class="flex-1 h-12 px-xs rounded-full bg-surface/50 backdrop-blur-xl border border-outline-glass text-on-surface-muted deep-pill inline-flex items-center justify-center gap-xs transition-transform duration-tap-feedback ease-tap-feedback hover:bg-surface/75 active:scale-95">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2h8v3l2.5 3.5V20a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V8.5L8 5V2z"></path>
+              <path d="M8 12h8"></path>
+            </svg>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums whitespace-nowrap">500 ml</span>
+          </button>
+
+          <!-- Custom Amount Round Glass '+' Button -->
+          <button data-component-id="button-glass-quiet" data-component-type="button" data-component-variant="secondary" type="button" aria-label="Add custom water amount" class="w-12 h-12 rounded-full bg-surface/50 backdrop-blur-xl border border-outline-glass text-on-surface-muted deep-pill inline-flex items-center justify-center shrink-0 transition-transform duration-tap-feedback ease-tap-feedback hover:bg-surface/75 active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" class="text-on-surface/75 hover:text-on-surface transition-colors duration-tap-feedback py-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Undo last sip (250 ml just now)</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Floating Deep Frosted Bottom Navigation (Home active) -->
+    <nav aria-label="Primary navigation" class="relative z-20 w-full">
+      <div data-component-id="tabs-glass-deep" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+        <div role="tablist" aria-label="Primary navigation" class="rounded-full bg-surface/55 backdrop-blur-2xl border border-outline-glass nav-deep-glass px-md py-sm flex items-center justify-around">
+          <button role="tab" id="tab-home" aria-selected="true" aria-label="Home" tabindex="0" class="w-12 h-12 rounded-full bg-gradient-to-br from-aqua to-deep-ocean text-on-primary glow-active inline-flex items-center justify-center transition-transform duration-tap-feedback active:scale-95">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+          </button>
+
+          <button role="tab" id="tab-calendar" aria-selected="false" aria-label="Calendar" tabindex="-1" class="w-12 h-12 rounded-full text-on-surface-muted hover:text-on-surface inline-flex items-center justify-center transition-colors duration-tap-feedback">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="4"></rect>
+              <path d="M16 2v4M8 2v4M3 10h18"></path>
+            </svg>
+          </button>
+
+          <button role="tab" id="tab-settings" aria-selected="false" aria-label="Settings" tabindex="-1" class="w-12 h-12 rounded-full text-on-surface-muted hover:text-on-surface inline-flex items-center justify-center transition-colors duration-tap-feedback">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+
+
+
+</body></html>

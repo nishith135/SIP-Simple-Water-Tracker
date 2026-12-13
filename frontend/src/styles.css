@@ -1,0 +1,126 @@
+:root {
+  font-family: Outfit, sans-serif;
+  color: #0b2545;
+  background: #eaf6fb;
+}
+
+button:focus-visible {
+  outline: 2px solid #1e6fd9;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.56;
+}
+
+[data-stitch-vh] {
+  min-height: 100svh;
+}
+
+.pill {
+  border: 0;
+  border-radius: 999px;
+  background: #d4f7ff;
+  padding: 8px 12px;
+  font-weight: 600;
+  color: #001f25;
+}
+
+.google-button {
+  width: 100%;
+  max-width: 400px;
+  min-height: 40px;
+}
+
+[role="alert"] {
+  color: #ba1a1a;
+}
+
+.phone-form,
+.phone-form label {
+  display: grid;
+  gap: 8px;
+}
+
+.phone-form {
+  width: 100%;
+  text-align: left;
+}
+
+.phone-form input {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #d7e2ff;
+  border-radius: 12px;
+  font: inherit;
+}
+
+.sip-preview,
+.sip-preview-action {
+  max-width: 448px;
+  margin-inline: auto;
+  padding: 8px 24px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.sip-preview {
+  color: #0b2545;
+  background: #d4f7ff;
+}
+
+.sip-preview-action {
+  padding-bottom: 24px;
+}
+
+.sip-account {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 12px 16px;
+  border: 1px solid #fff;
+  border-radius: 20px;
+  background: #ffffff99;
+  overflow-wrap: anywhere;
+}
+
+.amount-chip[aria-pressed="true"] {
+  outline: 2px solid #1e6fd9;
+}
+
+.status-screen {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.status-screen .glass-card {
+  padding: 24px;
+  border-radius: 28px;
+  background: white;
+}
+
+.status-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.sip-calendar-day {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #d7e2ff;
+  font-size: 14px;
+}
+
+.sip-calendar-day[aria-pressed="true"] {
+  background: #d4f7ff;
+  outline: 2px solid #1e6fd9;
+}
