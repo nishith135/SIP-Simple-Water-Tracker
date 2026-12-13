@@ -66,18 +66,29 @@ test("phone linking uses the existing session and accepts an empty success respo
   });
 });
 
-test("sends the ID credential and timezone and returns only the Sip access token", async (t) => {
+const googleProfile = {
+  name: "Example User",
+  email: "example@example.com",
+  timezone: "Asia/Kolkata",
+  daily_goal_ml: 2500,
+  reminder_enabled: false,
+  reminder_start: "08:00:00",
+  reminder_end: "22:00:00",
+  reminder_interval_min: 120,
+};
+
+test("exchanges Google credentials for both the token and validated profile", async (t) => {
   const request = t.mock.method(globalThis, "fetch", async () =>
     Response.json({
       access_token: "sip-token",
       token_type: "bearer",
-      user: { id: 1 },
+      user: googleProfile,
     }),
   );
 
-  assert.equal(
+  assert.deepEqual(
     await exchangeGoogleCredential("google-credential", "Asia/Kolkata"),
-    "sip-token",
+    { accessToken: "sip-token", profile: googleProfile },
   );
   const [[url, options]] = request.mock.calls.map(
     ({ arguments: args }) => args,
@@ -89,6 +100,20 @@ test("sends the ID credential and timezone and returns only the Sip access token
     id_token: "google-credential",
     timezone: "Asia/Kolkata",
   });
+});
+
+test("rejects a Google session with a malformed profile", async (t) => {
+  t.mock.method(globalThis, "fetch", async () =>
+    Response.json({
+      access_token: "sip-token",
+      token_type: "bearer",
+      user: { id: 1 },
+    }),
+  );
+  await assert.rejects(
+    exchangeGoogleCredential("credential", "UTC"),
+    /invalid profile/,
+  );
 });
 
 test("loads the current profile using only the Sip bearer token", async (t) => {

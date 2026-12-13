@@ -11,7 +11,7 @@ class WaterRepository:
     def __init__(self, db: Session) -> None:
         self._db = db
 
-    def record(self, user_id: int, request_id: str, amount: int, now: datetime) -> WaterLog:
+    def record(self, user_id: int, request_id: str, amount: int, now: datetime) -> int:
         entry = WaterLog(user_id=user_id, request_id=request_id, amount_ml=amount, logged_at=now)
         self._db.add(entry)
         try:
@@ -19,14 +19,14 @@ class WaterRepository:
         except IntegrityError:
             self._db.rollback()
             previous = self._db.scalar(
-                select(WaterLog).where(
+                select(WaterLog.amount_ml).where(
                     WaterLog.user_id == user_id, WaterLog.request_id == request_id
                 )
             )
             if previous is None:
                 raise
             return previous
-        return entry
+        return amount
 
     def for_day(self, user_id: int, start: datetime, end: datetime) -> list[WaterLog]:
         statement = (

@@ -14,8 +14,8 @@ class WaterLogService:
 
     def record(self, user: UserResponse, payload: WaterEntryRequest) -> WaterDay:
         now = datetime.now(UTC)
-        entry = self._repository.record(user.id, str(payload.request_id), payload.amount_ml, now)
-        if entry.amount_ml != payload.amount_ml:
+        amount = self._repository.record(user.id, str(payload.request_id), payload.amount_ml, now)
+        if amount != payload.amount_ml:
             raise HTTPException(409, "This submission was already used for a different amount.")
         return self.day(user, now.astimezone(ZoneInfo(user.timezone)).date())
 

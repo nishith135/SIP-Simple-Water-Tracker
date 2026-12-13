@@ -3,6 +3,8 @@ from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import event
+from sqlalchemy.engine import Connection, Engine
 from sqlalchemy.orm import Session
 
 from app.core.security import create_access_token
@@ -13,6 +15,38 @@ from tests.conftest import TEST_JWT_SECRET
 
 def auth(user_id: int) -> dict[str, str]:
     return {"Authorization": f"Bearer {create_access_token(user_id, TEST_JWT_SECRET)}"}
+
+
+def test_save_reads_water_logs_only_for_the_summary(
+    client: TestClient, user_repo: UserRepository, db_session: Session
+) -> None:
+    user = user_repo.create(name="One", email="read@example.com", timezone="UTC")
+    headers = auth(user.id)
+    engine = db_session.get_bind()
+    assert isinstance(engine, Engine)
+    reads: list[str] = []
+
+    def count_reads(
+        _connection: Connection,
+        _cursor: object,
+        statement: str,
+        _parameters: object,
+        _context: object,
+        _executemany: bool,
+    ) -> None:
+        if statement.startswith("SELECT") and "FROM water_logs" in statement:
+            reads.append(statement)
+
+    event.listen(engine, "before_cursor_execute", count_reads)
+    try:
+        result = client.post(
+            "/water/logs", headers=headers, json={"amount_ml": 150, "request_id": str(uuid4())}
+        )
+    finally:
+        event.remove(engine, "before_cursor_execute", count_reads)
+    assert result.status_code == 200
+    assert result.json()["total_ml"] == 150
+    assert len(reads) == 1
 
 
 def test_water_log_totals_retries_and_account_isolation(
