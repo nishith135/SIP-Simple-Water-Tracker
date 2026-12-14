@@ -154,6 +154,34 @@ def test_get_me_returns_authenticated_user_profile(client: TestClient) -> None:
     assert response.json() == auth_data["user"]
 
 
+def test_persistent_browser_session(client: TestClient) -> None:
+    client.base_url = "https://testserver"
+    client.headers["X-Sip-Client"] = "browser"
+    original = _sign_in(client, "returning@example.com", "Returning")
+    cookie = next(iter(client.cookies.jar))
+    assert cookie.secure and cookie.expires
+    assert cookie.has_nonstandard_attr("HttpOnly")
+    assert cookie.get_nonstandard_attr("SameSite").lower() == "strict"
+    del client.headers["X-Sip-Client"]
+    assert client.get("/me").status_code == 401
+    assert client.delete("/auth/session").status_code == 403
+    client.headers["X-Sip-Client"] = "browser"
+    restored = client.get("/api/me")
+    assert "access_token" not in original
+    assert restored.json() == original
+    assert "no-store" in restored.headers["cache-control"]
+    assert client.get("/me", headers={"Authorization": "Bearer invalid"}).status_code == 401
+    assert client.delete("/auth/session").status_code == 204
+    assert client.get("/me").status_code == 401
+
+    expired = datetime.now(UTC) - timedelta(days=1)
+    cookie.value = jwt.encode(
+        {"sub": str(original["id"]), "exp": expired}, TEST_JWT_SECRET, algorithm=ALGORITHM
+    )
+    client.cookies.jar.set_cookie(cookie)
+    assert client.get("/api/me").status_code == 401
+
+
 def test_get_me_missing_or_malformed_token_returns_401(client: TestClient) -> None:
     assert client.get("/me").status_code == 401
     assert client.get("/me", headers={"Authorization": "Basic abc"}).status_code == 401

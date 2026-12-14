@@ -1,0 +1,14 @@
+.env*
+**/.env*
+**/.venv/
+**/node_modules/
+**/__pycache__/
+**/dist/
+public/
+**/build/
+**/*.egg-info/
+.agents/
+.specify/
+.vscode/
+specs/
+design/**/*.png

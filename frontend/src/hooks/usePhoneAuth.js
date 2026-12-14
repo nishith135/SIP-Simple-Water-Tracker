@@ -56,7 +56,7 @@ export function usePhoneAuth({ accessToken, onSession }) {
         timezone,
         accessToken,
       );
-      if (accessToken) setLinked(true);
+      if (accessToken !== undefined) setLinked(true);
       else await onSession(session);
     });
   }

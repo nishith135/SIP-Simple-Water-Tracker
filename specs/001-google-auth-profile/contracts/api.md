@@ -46,6 +46,12 @@ Unauthenticated. Verifies Google ID token, finds or creates user, and returns a 
 
 ## `GET /me`
 
+Browser clients send `X-Sip-Client: browser` during Google sign-in. This sets a
+host-only, Secure, HttpOnly, SameSite=Strict cookie for 30 days and returns the
+profile directly. Authenticated browser requests send the same header and cookie.
+Explicit bearer credentials take precedence. Browser sign-out uses
+`DELETE /auth/session` with the client header and expires the cookie with a 204.
+
 Authenticated (`Authorization: Bearer <access_token>`). Returns the current user's profile.
 
 **Responses**:

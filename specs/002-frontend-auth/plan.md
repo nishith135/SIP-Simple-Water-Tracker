@@ -10,7 +10,7 @@ Build a React frontend from the Stitch welcome and settings exports. Submit the 
 
 - Use React and Vite with plain CSS based on the Stitch tokens. Use Google's hosted Identity Services client to render the sign-in button.
 - The Vite development server forwards `/api/auth/google` and `/api/me` to FastAPI on `127.0.0.1:8000`. A hosted frontend would need equivalent same-origin routing.
-- Retain only the Sip access token in tab session storage. The Google credential is sent to FastAPI once. Profile state lives in memory.
+- Store the Google user's Sip token in a Secure, HttpOnly, SameSite=Strict host cookie. Restore the profile through the existing /me endpoint. Keep only a session-change marker in local storage.
 - Verify API requests and failures with Node tests, then run lint, format, build, backend tests, and the local browser flow.
 
 ## Constitution Check
@@ -26,4 +26,4 @@ Keep pages, components, hooks, and API code separate. Reuse the backend's [exist
 
 ## Design Decisions
 
-Same-origin proxying avoids introducing CORS changes for local integration. Session storage survives tab refreshes and is cleared on sign-out. A transient profile error retains an existing token for retry. A rejected token is removed. Sign-out clears browser state and leaves server-side expiry to the existing stateless token contract.
+Use same-origin requests with an explicit browser-client header for cookie creation, restoration and removal. Keep legacy tab tokens usable through expiry or sign-out. Compare a free Vercel preview in Singapore with Render after idle and when warm before switching traffic.

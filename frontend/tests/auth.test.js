@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   AuthApiError,
+  clearBrowserSession,
   completePhoneVerification,
   exchangeGoogleCredential,
   getProfile,
@@ -77,18 +78,31 @@ const googleProfile = {
   reminder_interval_min: 120,
 };
 
-test("exchanges Google credentials for both the token and validated profile", async (t) => {
+test("restores a browser session and signs out using the same-origin cookie", async (t) => {
+  const fetch = t.mock.method(globalThis, "fetch", async (_, options) =>
+    options.method === "DELETE"
+      ? new Response(null, { status: 204 })
+      : Response.json(googleProfile),
+  );
+  assert.deepEqual(await getProfile(null), googleProfile);
+  await clearBrowserSession();
+  const [restore, logout] = fetch.mock.calls.map((call) => call.arguments);
+  assert.equal(restore[0], "/api/me");
+  assert.equal(logout[0], "/api/auth/session");
+  assert.equal(logout[1].method, "DELETE");
+  for (const [, options] of [restore, logout]) {
+    assert.deepEqual(options.headers, { "X-Sip-Client": "browser" });
+  }
+});
+
+test("exchanges Google credentials for a cookie and validated profile", async (t) => {
   const request = t.mock.method(globalThis, "fetch", async () =>
-    Response.json({
-      access_token: "sip-token",
-      token_type: "bearer",
-      user: googleProfile,
-    }),
+    Response.json(googleProfile),
   );
 
   assert.deepEqual(
     await exchangeGoogleCredential("google-credential", "Asia/Kolkata"),
-    { accessToken: "sip-token", profile: googleProfile },
+    googleProfile,
   );
   const [[url, options]] = request.mock.calls.map(
     ({ arguments: args }) => args,
@@ -96,6 +110,7 @@ test("exchanges Google credentials for both the token and validated profile", as
   assert.equal(url, "/api/auth/google");
   assert.equal(options.method, "POST");
   assert.equal(options.headers["Content-Type"], "application/json");
+  assert.equal(options.headers["X-Sip-Client"], "browser");
   assert.deepEqual(JSON.parse(options.body), {
     id_token: "google-credential",
     timezone: "Asia/Kolkata",
@@ -155,7 +170,7 @@ test("rejects malformed success responses without creating a session or profile"
   );
   await assert.rejects(
     exchangeGoogleCredential("google-credential", "UTC"),
-    /invalid session/,
+    /invalid profile/,
   );
   await assert.rejects(getProfile("sip-token"), /invalid profile/);
 });

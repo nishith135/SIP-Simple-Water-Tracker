@@ -19,9 +19,17 @@ export async function request(path, options) {
   return response.json();
 }
 
+export function authHeaders(accessToken) {
+  return accessToken
+    ? { Authorization: `Bearer ${accessToken}` }
+    : { "X-Sip-Client": "browser" };
+}
+
 function post(path, body, accessToken) {
-  const headers = { "Content-Type": "application/json" };
-  if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
+  const headers = {
+    "Content-Type": "application/json",
+    ...authHeaders(accessToken),
+  };
   return request(path, {
     method: "POST",
     headers,
@@ -41,18 +49,17 @@ function readSession(session) {
 }
 
 export async function exchangeGoogleCredential(credential, timezone) {
-  const session = await post("/auth/google", {
-    id_token: credential,
-    timezone,
-  });
-  return {
-    accessToken: readSession(session),
-    profile: readProfile(session.user),
-  };
+  return readProfile(
+    await post("/auth/google", {
+      id_token: credential,
+      timezone,
+    }),
+  );
 }
 
 export async function startPhoneVerification(phone, accessToken) {
-  const path = accessToken ? "/auth/phone/link/start" : "/auth/phone/start";
+  const path =
+    accessToken !== undefined ? "/auth/phone/link/start" : "/auth/phone/start";
   const response = await post(path, { phone_number: phone }, accessToken);
   if (typeof response?.challenge !== "string" || !response.challenge) {
     throw new Error("Sip returned an invalid verification challenge.");
@@ -66,7 +73,7 @@ export async function completePhoneVerification(
   timezone,
   accessToken,
 ) {
-  if (accessToken) {
+  if (accessToken !== undefined) {
     await post("/auth/phone/link/verify", { challenge, code }, accessToken);
     return;
   }
@@ -78,9 +85,16 @@ export async function completePhoneVerification(
 export async function getProfile(accessToken) {
   return readProfile(
     await request("/me", {
-      headers: { Authorization: `Bearer ${accessToken}` },
+      headers: authHeaders(accessToken),
     }),
   );
+}
+
+export function clearBrowserSession() {
+  return request("/auth/session", {
+    method: "DELETE",
+    headers: authHeaders(null),
+  });
 }
 
 function readProfile(profile) {

@@ -2,7 +2,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 import jwt
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
@@ -13,6 +13,7 @@ from app.schemas.user import UserResponse
 
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_DAYS = 30
+SESSION_COOKIE = "__Host-sip-session"
 _bearer_scheme = HTTPBearer(auto_error=False)
 
 
@@ -46,18 +47,22 @@ def decode_access_token(token: str, secret: str) -> int:
 
 
 def get_current_user(
+    request: Request,
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer_scheme)],
     db: Annotated[Session, Depends(get_db)],
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> UserResponse:
     """Validate the Bearer JWT and return the authenticated user's profile."""
-    if credentials is None or credentials.scheme.lower() != "bearer":
+    token = credentials.credentials if credentials else None
+    if "authorization" not in request.headers and request.headers.get("x-sip-client") == "browser":
+        token = request.cookies.get(SESSION_COOKIE)
+    if not token:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Missing or invalid authentication credentials",
         )
 
-    user_id = decode_access_token(credentials.credentials, settings.jwt_secret)
+    user_id = decode_access_token(token, settings.jwt_secret)
     user = UserRepository(db).get_by_id(user_id)
     if user is None:
         raise HTTPException(

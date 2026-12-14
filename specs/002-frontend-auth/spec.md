@@ -14,7 +14,7 @@ A visitor opens the approved Sip welcome screen, continues with Google, and sees
 
 ### User Story 2 - Restore or end a session (P1)
 
-A signed-in visitor can reload the same tab and see their profile again. An expired session returns them to the welcome screen. Signing out clears the session from that tab and returns them to welcome.
+A Google user can close and reopen Sip on the same browser and return to their profile during the existing 30-day session. Expiry and explicit sign-out return the user to welcome. A temporary network failure offers a retry.
 
 ### Edge Cases
 

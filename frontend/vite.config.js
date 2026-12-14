@@ -12,7 +12,7 @@ export default defineConfig({
     strictPort: true,
     headers: { "Referrer-Policy": "no-referrer-when-downgrade" },
     proxy: {
-      "^/api/(auth/google|me(?:/goal)?|water/(day|logs(?:/[0-9]+)?))(?:\\?|$)":
+      "^/api/(auth/(google|session)|me(?:/goal)?|water/(day|logs(?:/[0-9]+)?))(?:\\?|$)":
         {
           target: backend,
           rewrite: (url) => url.slice("/api".length),

@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   AuthApiError,
+  clearBrowserSession,
   exchangeGoogleCredential,
   getProfile,
 } from "../api/auth.js";
 
 const storageKey = "sip.accessToken";
+const browserSessionKey = "sip.browserSession";
 const signedOut = { view: "welcome" };
 
 export function useAuth() {
@@ -20,6 +22,7 @@ export function useAuth() {
     } catch (error) {
       if (error instanceof AuthApiError && error.status === 401) {
         sessionStorage.removeItem(storageKey);
+        if (!accessToken) window.localStorage.removeItem(browserSessionKey);
         setState({
           ...signedOut,
           message: "Your session expired. Sign in again.",
@@ -35,11 +38,23 @@ export function useAuth() {
 
   const restore = useCallback(() => {
     const accessToken = sessionStorage.getItem(storageKey);
-    if (accessToken) void loadProfile(accessToken);
+    if (window.localStorage.getItem(browserSessionKey)) void loadProfile(null);
+    else if (accessToken) void loadProfile(accessToken);
     else setState(signedOut);
   }, [loadProfile]);
 
   useEffect(restore, [restore]);
+
+  useEffect(() => {
+    function syncSession(event) {
+      if (event.key === browserSessionKey || event.key === null) {
+        sessionStorage.removeItem(storageKey);
+        window.location.reload();
+      }
+    }
+    window.addEventListener("storage", syncSession);
+    return () => window.removeEventListener("storage", syncSession);
+  }, []);
 
   async function signIn(credential) {
     if (signingIn.current) return;
@@ -48,12 +63,13 @@ export function useAuth() {
 
     try {
       const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      const { accessToken, profile } = await exchangeGoogleCredential(
-        credential,
-        timezone,
+      const profile = await exchangeGoogleCredential(credential, timezone);
+      sessionStorage.removeItem(storageKey);
+      window.localStorage.setItem(
+        browserSessionKey,
+        window.crypto.randomUUID(),
       );
-      sessionStorage.setItem(storageKey, accessToken);
-      setState({ view: "profile", profile, accessToken });
+      setState({ view: "profile", profile, accessToken: null });
     } catch (error) {
       let message = "Sign-in is unavailable right now. Try again.";
       if (error instanceof AuthApiError && error.status === 401) {
@@ -74,7 +90,21 @@ export function useAuth() {
     await loadProfile(accessToken);
   }
 
-  function signOut() {
+  async function signOut() {
+    if (window.localStorage.getItem(browserSessionKey)) {
+      setState({ view: "loading" });
+      try {
+        await clearBrowserSession();
+      } catch {
+        setState({
+          view: "retry",
+          message:
+            "Couldn't sign out. Check your connection and tap Sign out again.",
+        });
+        return;
+      }
+      window.localStorage.removeItem(browserSessionKey);
+    }
     sessionStorage.removeItem(storageKey);
     window.google?.accounts?.id?.disableAutoSelect();
     setState(signedOut);

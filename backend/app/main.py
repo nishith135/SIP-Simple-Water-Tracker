@@ -31,6 +31,8 @@ async def server_timing(
     begin = perf_counter()
     try:
         response = await call_next(request)
+        if request.url.path.startswith(("/api/", "/auth/", "/water/", "/me")):
+            response.headers["Cache-Control"] = "private, no-store"
         elapsed = (perf_counter() - begin) * 1000
         response.headers.append(
             "Server-Timing",
@@ -42,8 +44,8 @@ async def server_timing(
         database_timing.reset(token)
 
 
+app.include_router(api_router, prefix="/api", include_in_schema=False)
 if frontend_dist := os.getenv("SIP_FRONTEND_DIST"):
-    app.include_router(api_router, prefix="/api", include_in_schema=False)
     app.mount("/", StaticFiles(directory=frontend_dist, html=True), name="frontend")
 
 
